@@ -10,5 +10,7 @@ Skills I use daily for code work.
 - **[tdd](./tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[to-issues](./to-issues/SKILL.md)** — Break any plan, spec, or PRD into independently-grabbable GitHub issues using vertical slices.
 - **[to-prd](./to-prd/SKILL.md)** — Turn the current conversation context into a PRD and submit it as a GitHub issue.
+- **[implement-issue](./implement-issue/SKILL.md)** — Implement a single issue or plan by coordinating coder + code-reviewer agents across phases on the current feature branch, then run a 4-axis final sweep.
+- **[implement-prd](./implement-prd/SKILL.md)** — Implement a parent PRD by discovering its child sub-issues (Markdown / GitHub / GitLab / Jira adapters), topologically sorting them, and running each through the `/implement-issue` loop.
 - **[zoom-out](./zoom-out/SKILL.md)** — Tell the agent to zoom out and give broader context or a higher-level perspective on an unfamiliar section of code.
 - **[prototype](./prototype/SKILL.md)** — Build a throwaway prototype to flesh out a design — either a runnable terminal app for state/business-logic questions, or several radically different UI variations toggleable from one route.
