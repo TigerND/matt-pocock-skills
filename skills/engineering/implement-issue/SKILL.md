@@ -61,7 +61,19 @@ For the final sweep specifically, **prefer per-axis specialists when available**
 5. MEDIUM and LOW findings: log as TODO at the end of the phase, do not block.
 6. Commit per repo at phase boundary (sibling repos are independent — never stage across repos). Each commit message references the phase.
 7. After the phase commits, re-run the project's tests / build / lint. Diff the failing set against the Phase 0 baseline — any net-new failures block progress and route back to the coder.
-8. Only after the current phase passes review AND the failing set is no worse than baseline, move to the next phase.
+8. For each phase, proceed only after it passes review and the failing set is no worse than baseline. After all phases finish, record acceptance evidence per "Marking an issue's acceptance criteria" below and commit the issue-file update as a follow-up bookkeeping commit. Set `Status: implemented` only after the end-of-run final sweep passes.
+
+## Marking an issue's acceptance criteria
+
+Run this once, after the issue's final phase has passed review and its verification commands have run:
+
+1. For each `- [ ]` item in the issue's `## Acceptance criteria`, find evidence **a check actually ran this run**: command → result, grep counts, review verdict, lint exit code, the commit's file set. Never from the plan, and never from a sibling criterion.
+2. Tick only the criteria with real evidence (`- [ ]` → `- [x]`; for trackers without checkboxes, record the same evidence in the adapter's comment mechanism). Leave the criterion text untouched. Criteria that are not yet met remain unchecked.
+3. A criterion you cannot check for real (needs staging credentials, a manual browser step, an owner action) stays `- [ ]`; say why in the comment.
+4. A criterion that cannot be met as written: do not reinterpret it silently and do not tick it; record the change and the reason under `## Comments`.
+5. Add one dated entry under `## Comments` (`### YYYY-MM-DD — acceptance`): one line per criterion, "criterion → how checked (command → result)". Never a blanket "all verified" without per-criterion evidence.
+6. Set `Status: implemented` only after every acceptance criterion passes and the end-of-run final sweep returns READY, never earlier. Convention source: the workspace flow spec `agentdocs/flow/spec.md` — `implemented` means "Done; acceptance criteria checked", and its "How an agent picks an issue" steps 4–5 forbid the earlier status.
+7. Commit the issue-file update as a follow-up bookkeeping commit after the final phase. Make the status update only after the final sweep passes.
 
 ## End-of-run final sweep
 
