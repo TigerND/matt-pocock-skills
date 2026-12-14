@@ -73,9 +73,22 @@ For each child, in topological order (sequential — no parallel coders sharing 
    - MEDIUM / LOW findings: record as TODOs, do not block.
    - Commit at phase boundaries. Each commit message references the child issue ID.
 3. After the child's last phase passes review, re-run tests / build / lint. Diff the failing set against the Phase 0.5 baseline; net-new failures block the run and route back to the coder.
-4. Use the adapter's **postComment** to record the commit SHA list on the child.
+4. After the child's last phase passes review and verification, record its acceptance evidence per "Marking an issue's acceptance criteria" below and commit the issue-file update as bookkeeping. Defer `Status: implemented` until Phase 3 close-out.
+5. Use the adapter's **postComment** to record the commit SHA list on the child.
 
 If a child fails repeatedly (3-cycle cap hit), record it, surface to the user, and choose: continue with later children (the failed child's slice is missing from the final state) or abort the run (`git reset --hard <pre-child-sha>`). Do not silently skip.
+
+## Marking an issue's acceptance criteria
+
+Run this once, after the child's last phase passes review and its verification commands have run (Phase 1 step 3):
+
+1. For each `- [ ]` item in the child's `## Acceptance criteria`, find evidence **a check actually ran this run**: command → result, grep counts, review verdict, lint exit code, the commit's file set. Never from the plan, and never from a sibling criterion.
+2. Tick only the criteria with real evidence (`- [ ]` → `- [x]`; for trackers without checkboxes, record the same evidence in the adapter's comment mechanism). Leave the criterion text untouched. Criteria that are not yet met remain unchecked.
+3. A criterion you cannot check for real (needs staging credentials, a manual browser step, an owner action) stays `- [ ]`; say why in the comment.
+4. A criterion that cannot be met as written: do not reinterpret it silently and do not tick it; record the change and the reason under `## Comments`.
+5. Add one dated entry under `## Comments` (`### YYYY-MM-DD — acceptance`): one line per criterion, "criterion → how checked (command → result)". Never a blanket "all verified" without per-criterion evidence.
+6. Do not set the child's `Status: implemented` here. Phase 3 applies that status only after every child's acceptance criteria pass and the final sweep returns READY. Convention source: the workspace flow spec `agentdocs/flow/spec.md` — `implemented` means "Done; acceptance criteria checked", and its "How an agent picks an issue" steps 4–5 forbid the earlier status.
+7. Commit the acceptance evidence as a bookkeeping update after the child's last phase. Apply the status update only in Phase 3 close-out.
 
 ## Phase 2 — End-of-run final sweep
 
@@ -92,7 +105,7 @@ CRITICAL / HIGH findings route back to a coder. MEDIUM / LOW surface as TODOs.
 
 Only after **all** of the following are true:
 
-- Every discovered child's acceptance criteria pass on the feature branch.
+- Every discovered child's acceptance criteria are ticked in its issue file with per-criterion evidence recorded (see "Marking an issue's acceptance criteria") and pass on the feature branch.
 - The cumulative test / build / lint result has no new failures vs the Phase 0.5 baseline.
 - The final sweep returned READY from every reviewer, with no unresolved CRITICAL / HIGH findings.
 

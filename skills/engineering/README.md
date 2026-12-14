@@ -14,3 +14,4 @@ Skills I use daily for code work.
 - **[implement-prd](./implement-prd/SKILL.md)** — Implement a parent PRD by discovering its child sub-issues (Markdown / GitHub / GitLab / Jira adapters), topologically sorting them, and running each through the `/implement-issue` loop.
 - **[zoom-out](./zoom-out/SKILL.md)** — Tell the agent to zoom out and give broader context or a higher-level perspective on an unfamiliar section of code.
 - **[prototype](./prototype/SKILL.md)** — Build a throwaway prototype to flesh out a design — either a runnable terminal app for state/business-logic questions, or several radically different UI variations toggleable from one route.
+- **[w1-investigate](./w1-investigate/SKILL.md)** — Investigate a question or problem using up to 10 parallel `deep-dive` agents. Explicit invocation only.

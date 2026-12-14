@@ -55,6 +55,8 @@ For each approved slice, publish a new issue to the issue tracker. Use the issue
 
 Publish issues in dependency order (blockers first) so you can reference real issue identifiers in the "Blocked by" field.
 
+Everything, all the technical details, all the decisions need to be clearly documented in the issues.
+
 <issue-template>
 ## Parent
 
